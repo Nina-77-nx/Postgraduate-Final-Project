@@ -1,0 +1,73 @@
+graph TB
+    %% Title
+    title["SMART GRID ANALYTICS ECOSYSTEM"]
+    
+    %% Data Layer
+    subgraph data_layer ["DATA LAYER"]
+        scada_data["SCADA DATA<br/>• Voltage<br/>• Current<br/>• Power<br/>• Frequency"]
+        ami_data["AMI DATA<br/>• Load<br/>• Consumption<br/>• Patterns<br/>• Profiles"]
+        weather_data["WEATHER DATA<br/>• Temperature<br/>• Humidity<br/>• Wind<br/>• Solar"]
+        market_data["MARKET DATA<br/>• Prices<br/>• Demand<br/>• Supply<br/>• Forecasts"]
+    end
+    
+    %% Processing Layer
+    subgraph processing_layer ["PROCESSING LAYER"]
+        data_cleaning["DATA CLEANING<br/>• Outlier Detection<br/>• Missing Values<br/>• Noise Filtering"]
+        feature_engineering["FEATURE ENGINEERING<br/>• Temporal<br/>• Spatial<br/>• Statistical<br/>• Domain Specific"]
+        model_training["MODEL TRAINING<br/>• Statistical<br/>• ML<br/>• Deep Learning<br/>• Ensemble Methods"]
+        validation_testing["VALIDATION & TESTING<br/>• Cross-Validation<br/>• Performance Metrics<br/>• Robustness Analysis"]
+    end
+    
+    %% Analytics Layer
+    subgraph analytics_layer ["ANALYTICS LAYER"]
+        forecasting["FORECASTING<br/>• Load Forecasting<br/>• Generation Forecasting<br/>• Price Forecasting"]
+        monitoring["MONITORING<br/>• State Estimation<br/>• Fault Detection<br/>• Power Quality"]
+        optimization["OPTIMIZATION<br/>• Economic Dispatch<br/>• Unit Commitment<br/>• Network Planning"]
+        control["CONTROL<br/>• Voltage Control<br/>• Frequency Control<br/>• Load Shedding"]
+    end
+    
+    %% Application Layer
+    subgraph application_layer ["APPLICATION LAYER"]
+        grid_operation["GRID OPERATION<br/>• Real-time Control<br/>• Emergency Response"]
+        market_operation["MARKET OPERATION<br/>• Bidding<br/>• Settlement<br/>• Pricing<br/>• Forecasting"]
+        customer_services["CUSTOMER SERVICES<br/>• Demand Response<br/>• Energy Management"]
+        operator_decision["OPERATOR DECISION SUPPORT<br/>• Planning<br/>• Scheduling<br/>• Monitoring<br/>• Analysis"]
+    end
+    
+    %% Flow connections
+    scada_data --> data_cleaning
+    ami_data --> data_cleaning
+    weather_data --> data_cleaning
+    market_data --> data_cleaning
+    
+    data_cleaning --> feature_engineering
+    feature_engineering --> model_training
+    model_training --> validation_testing
+    
+    validation_testing --> forecasting
+    validation_testing --> monitoring
+    validation_testing --> optimization
+    validation_testing --> control
+    
+    forecasting --> grid_operation
+    monitoring --> grid_operation
+    optimization --> market_operation
+    control --> grid_operation
+    
+    forecasting --> customer_services
+    monitoring --> operator_decision
+    optimization --> operator_decision
+    control --> operator_decision
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef dataStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    classDef processingStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef analyticsStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef applicationStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    
+    class title titleStyle
+    class data_layer dataStyle
+    class processing_layer processingStyle
+    class analytics_layer analyticsStyle
+    class application_layer applicationStyle

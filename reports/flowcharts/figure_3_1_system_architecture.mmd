@@ -1,0 +1,113 @@
+graph TB
+    %% Title
+    title["SYSTEM ARCHITECTURE DESIGN"]
+    
+    %% Configuration Layer
+    subgraph config_layer ["CONFIGURATION LAYER"]
+        global_config["GLOBAL CONFIG<br/>• Paths<br/>• Outputs<br/>• Defaults"]
+        module_config["MODULE CONFIG<br/>• Parameters<br/>• Models<br/>• Features"]
+        experiment_config["EXPERIMENT CONFIG<br/>• Seeds<br/>• Outputs<br/>• Figures"]
+        runtime_config["RUNTIME CONFIG<br/>• Logging<br/>• Levels<br/>• Formats"]
+    end
+    
+    %% Core Layer
+    subgraph core_layer ["CORE LAYER"]
+        config_manager["CONFIG MANAGER<br/>• YAML parsing<br/>• Defaults<br/>• Override<br/>• Validation"]
+        logger_system["LOGGER SYSTEM<br/>• Multi-level<br/>• File rotation<br/>• Structured"]
+        utils_functions["UTILS FUNCTIONS<br/>• Common utilities<br/>• Math functions<br/>• I/O"]
+        validator_system["VALIDATOR SYSTEM<br/>• Data validation<br/>• Type checking<br/>• Range checking"]
+    end
+    
+    %% Data Layer
+    subgraph data_layer ["DATA LAYER"]
+        raw_data_handler["RAW DATA HANDLER<br/>• Excel loading<br/>• Validation<br/>• Error handling"]
+        synthetic_generator["SYNTHETIC GENERATOR<br/>• IEEE 33<br/>• Network expansion<br/>• Weather data"]
+        processed_data["PROCESSED DATA<br/>• Cleaning<br/>• Imputation<br/>• Scaling<br/>• Splitting<br/>• Caching"]
+        feature_engineer["FEATURE ENGINEER<br/>• Temporal<br/>• Spatial<br/>• Statistical<br/>• Domain specific"]
+    end
+    
+    %% Analytics Layer
+    subgraph analytics_layer ["ANALYTICS LAYER"]
+        phase_id["PHASE IDENTIFICATION<br/>• Baseline<br/>• Advanced<br/>• Evaluation<br/>• Plots"]
+        losses["LOSSES PREDICTION<br/>• Baseline<br/>• Advanced<br/>• Evaluation<br/>• Plots"]
+        markov["MARKOV CHAIN<br/>• K-means<br/>• Binning<br/>• Analysis<br/>• Plots"]
+        state_est["STATE ESTIMATION<br/>• Baseline<br/>• Robust<br/>• Evaluation<br/>• Plots"]
+        economic_dispatch["ECONOMIC DISPATCH<br/>• CVXPY<br/>• Rolling<br/>• Horizon<br/>• Metrics"]
+        impedance["IMPEDANCE CLASSIFICATION<br/>• Models<br/>• Evaluation<br/>• Plots"]
+        time_series["TIME SERIES FORECASTING<br/>• Statistical<br/>• Deep Learning<br/>• Evaluation"]
+    end
+    
+    %% Output Layer
+    subgraph output_layer ["OUTPUT LAYER"]
+        results_storage["RESULTS STORAGE<br/>• Metrics<br/>• Predictions<br/>• Models<br/>• Configs"]
+        figures_generator["FIGURES GENERATOR<br/>• Plots<br/>• Charts<br/>• Diagrams<br/>• Metadata"]
+        logs_manager["LOGS MANAGER<br/>• Execution<br/>• Error<br/>• Debug<br/>• Archive"]
+        reports_generator["REPORTS GENERATOR<br/>• Summary<br/>• Analysis<br/>• Comparison<br/>• Export"]
+    end
+    
+    %% Connections - Configuration to Core
+    global_config --> config_manager
+    module_config --> config_manager
+    experiment_config --> config_manager
+    runtime_config --> logger_system
+    
+    %% Connections - Core to Data
+    config_manager --> raw_data_handler
+    config_manager --> synthetic_generator
+    config_manager --> processed_data
+    config_manager --> feature_engineer
+    
+    %% Connections - Data to Analytics
+    raw_data_handler --> phase_id
+    synthetic_generator --> losses
+    processed_data --> markov
+    feature_engineer --> state_est
+    processed_data --> economic_dispatch
+    feature_engineer --> impedance
+    processed_data --> time_series
+    
+    %% Connections - Analytics to Output
+    phase_id --> results_storage
+    losses --> results_storage
+    markov --> results_storage
+    state_est --> results_storage
+    economic_dispatch --> results_storage
+    impedance --> results_storage
+    time_series --> results_storage
+    
+    phase_id --> figures_generator
+    losses --> figures_generator
+    markov --> figures_generator
+    state_est --> figures_generator
+    economic_dispatch --> figures_generator
+    impedance --> figures_generator
+    time_series --> figures_generator
+    
+    %% Logging connections
+    phase_id --> logs_manager
+    losses --> logs_manager
+    markov --> logs_manager
+    state_est --> logs_manager
+    economic_dispatch --> logs_manager
+    impedance --> logs_manager
+    time_series --> logs_manager
+    
+    %% Report connections
+    results_storage --> reports_generator
+    figures_generator --> reports_generator
+    logs_manager --> reports_generator
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef configStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    classDef coreStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef dataStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef analyticsStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef outputStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    
+    class title titleStyle
+    class config_layer configStyle
+    class core_layer coreStyle
+    class data_layer dataStyle
+    class analytics_layer analyticsStyle
+    class output_layer outputStyle

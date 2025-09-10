@@ -1,0 +1,136 @@
+{
+  "recipes": [
+    {
+      "task": "phaseid-baseline",
+      "command": "python main.py --task phaseid-baseline",
+      "outputs": [
+        "experiments/results/phase_id/metrics_baseline.csv",
+        "reports/figures/phase_id/baseline_error_vs_noise.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "phaseid-ours",
+      "command": "python main.py --task phaseid-ours",
+      "outputs": [
+        "experiments/results/phase_id/metrics_ours_ridge.csv",
+        "experiments/results/phase_id/metrics_ours_lasso.csv",
+        "experiments/results/phase_id/metrics_ours_mtl.csv",
+        "reports/figures/phase_id/ours_error_vs_noise.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "losses-baseline",
+      "command": "python main.py --task losses-baseline",
+      "outputs": [
+        "experiments/results/losses/metrics_baseline.json",
+        "experiments/results/losses/predictions_baseline.csv"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "losses-ours",
+      "command": "python main.py --task losses-ours",
+      "outputs": [
+        "experiments/results/losses/metrics_ours_pca_linear.csv",
+        "experiments/results/losses/metrics_ours_rf.csv",
+        "reports/figures/losses/ours_pca_linear_resid_fitted.png",
+        "reports/figures/losses/ours_rf_resid_fitted.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "mc-run",
+      "command": "python main.py --task mc-run",
+      "outputs": [
+        "experiments/results/markov/transition_matrix.csv",
+        "experiments/results/markov/state_sequence.csv",
+        "experiments/results/markov/metrics_mc.json",
+        "reports/figures/markov/transition_heatmap.png",
+        "reports/figures/markov/steady_vs_empirical.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "se-baseline",
+      "command": "python main.py --task se-baseline",
+      "outputs": [
+        "experiments/results/state_est/metrics_se_baseline_none.csv",
+        "experiments/results/state_est/metrics_se_baseline_soft.csv",
+        "reports/figures/state_est/baseline_none_est_vs_truth.png",
+        "reports/figures/state_est/baseline_none_resid_hist.png",
+        "reports/figures/state_est/baseline_soft_est_vs_truth.png",
+        "reports/figures/state_est/baseline_soft_resid_hist.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "se-robust",
+      "command": "python main.py --task se-robust",
+      "outputs": [
+        "experiments/results/state_est/metrics_se_robust.csv",
+        "reports/figures/state_est/robust_est_vs_truth.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "impc-run",
+      "command": "python main.py --task impc-run",
+      "outputs": [
+        "experiments/results/impc/metrics_impc.csv",
+        "reports/figures/impc/cm_lr.png",
+        "reports/figures/impc/cm_gbdt.png",
+        "reports/figures/impc/cm_svm.png",
+        "reports/figures/impc/roc_lr.png",
+        "reports/figures/impc/roc_gbdt.png",
+        "reports/figures/impc/roc_svm.png",
+        "reports/figures/impc/pr_lr.png",
+        "reports/figures/impc/pr_gbdt.png",
+        "reports/figures/impc/pr_svm.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "dispatch-run",
+      "command": "python main.py --task dispatch-run --horizon 24",
+      "outputs": [
+        "experiments/results/dispatch/dispatch_result.json",
+        "experiments/results/dispatch/dispatch_schedule.csv",
+        "experiments/results/dispatch/dispatch_costs.csv",
+        "reports/figures/dispatch/dispatch_curves.png",
+        "reports/figures/dispatch/cost_breakdown.png",
+        "reports/figures/dispatch/system_performance.png"
+      ],
+      "status": "implemented"
+    },
+    {
+      "task": "ts-baseline",
+      "command": "python main.py --task ts-baseline",
+      "outputs": [
+        "experiments/results/time_series/metrics_ts_baseline.csv",
+        "reports/figures/time_series/baseline_forecast.png",
+        "reports/figures/time_series/baseline_residuals.png"
+      ],
+      "status": "planned"
+    },
+    {
+      "task": "ts-dl",
+      "command": "python main.py --task ts-dl",
+      "outputs": [
+        "experiments/results/time_series/metrics_ts_dl.csv",
+        "reports/figures/time_series/dl_forecast.png",
+        "reports/figures/time_series/dl_residuals.png"
+      ],
+      "status": "planned"
+    }
+  ],
+  "summary": {
+    "total_tasks": 12,
+    "implemented": 9,
+    "planned": 2,
+    "total_figures": 20,
+    "total_results": 10,
+    "last_updated": "2025-08-21"
+  }
+}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata below.
+title: Smart Grid Analytics: Multimodal Time Series and Optimization
+version: 1.0.0
+date-released: 2025-01-01
+authors:
+  - family-names: Student
+    given-names: Graduate
+    orcid: https://orcid.org/0000-0000-0000-0000
+keywords:
+  - smart grid
+  - time series
+  - optimization
+  - state estimation
+  - machine learning
+  - deep learning
+license: MIT
+repository-code: https://example.com/your-repo
+preferred-citation:
+  type: article
+  title: Smart Grid Analytics: Multimodal Time Series and Optimization
+  authors:
+    - family-names: Student
+      given-names: Graduate
+  year: 2025
+  journal: Project Report / Thesis
+  doi: 10.5281/zenodo.0000000

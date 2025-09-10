@@ -1,0 +1,72 @@
+graph TB
+    %% Title
+    title["METHODOLOGICAL FRAMEWORK"]
+    
+    %% Research Methodology
+    subgraph research_methodology ["RESEARCH METHODOLOGY"]
+        problem_definition["PROBLEM DEFINITION<br/>• Smart grid analytics challenges<br/>• Multi-modal integration<br/>• Reproducibility"]
+        literature_review["LITERATURE REVIEW<br/>• Power system fundamentals<br/>• Smart grid analytics<br/>• Machine learning"]
+        framework_design["FRAMEWORK DESIGN<br/>• System architecture<br/>• Data management<br/>• Methodological framework"]
+    end
+    
+    %% Implementation Strategy
+    subgraph implementation_strategy ["IMPLEMENTATION STRATEGY"]
+        modular_design["MODULAR DESIGN<br/>• Phase ID<br/>• Losses<br/>• Markov<br/>• State Est<br/>• Dispatch<br/>• Impedance<br/>• Time Series"]
+        baseline_approach["BASELINE APPROACH<br/>• OLS<br/>• WLS<br/>• ARIMA<br/>• Linear programming<br/>• K-means<br/>• Rule-based"]
+        advanced_approach["ADVANCED APPROACH<br/>• Ridge<br/>• Lasso<br/>• ML<br/>• Deep Learning<br/>• Ensemble<br/>• Hybrid"]
+        integration_testing["INTEGRATION & TESTING<br/>• Performance comparison<br/>• Robustness analysis<br/>• Statistical significance<br/>• Ablation"]
+    end
+    
+    %% Evaluation Framework
+    subgraph evaluation_framework ["EVALUATION FRAMEWORK"]
+        metrics_calculation["METRICS CALCULATION<br/>• MAE<br/>• MAPE<br/>• RMSE<br/>• R²<br/>• AUC<br/>• F1-score<br/>• Precision<br/>• Recall"]
+        robustness_analysis["ROBUSTNESS ANALYSIS<br/>• Noise injection<br/>• Outlier handling<br/>• Missing data<br/>• Cross-validation"]
+        statistical_testing["STATISTICAL TESTING<br/>• T-tests<br/>• ANOVA<br/>• Chi-square<br/>• Correlation analysis<br/>• Confidence intervals<br/>• Effect size"]
+        visualization["VISUALIZATION<br/>• Performance plots<br/>• Comparison charts<br/>• Diagnostic plots<br/>• ROC/PR curves"]
+    end
+    
+    %% Validation & Deployment
+    subgraph validation_deployment ["VALIDATION & DEPLOYMENT"]
+        validation["VALIDATION<br/>• Model validation<br/>• Cross-validation<br/>• Holdout testing<br/>• Performance verification"]
+        deployment["DEPLOYMENT<br/>• Production implementation<br/>• Monitoring<br/>• Maintenance<br/>• Updates"]
+        documentation["DOCUMENTATION<br/>• Code documentation<br/>• User guides<br/>• API documentation<br/>• Best practices"]
+        reproducibility["REPRODUCIBILITY<br/>• Code sharing<br/>• Data sharing<br/>• Environment setup<br/>• Results replication"]
+    end
+    
+    %% Flow connections
+    problem_definition --> literature_review
+    literature_review --> framework_design
+    framework_design --> modular_design
+    framework_design --> baseline_approach
+    framework_design --> advanced_approach
+    framework_design --> integration_testing
+    
+    modular_design --> metrics_calculation
+    baseline_approach --> metrics_calculation
+    advanced_approach --> metrics_calculation
+    integration_testing --> metrics_calculation
+    
+    metrics_calculation --> robustness_analysis
+    metrics_calculation --> statistical_testing
+    metrics_calculation --> visualization
+    
+    robustness_analysis --> validation
+    statistical_testing --> validation
+    visualization --> validation
+    
+    validation --> deployment
+    validation --> documentation
+    validation --> reproducibility
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef researchStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    classDef implementationStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef evaluationStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef validationStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    
+    class title titleStyle
+    class research_methodology researchStyle
+    class implementation_strategy implementationStyle
+    class evaluation_framework evaluationStyle
+    class validation_deployment validationStyle

@@ -1,0 +1,106 @@
+graph LR
+    %% Main entry point
+    main["main.py<br/>(CLI Entry Point)"]
+    
+    %% Core modules
+    subgraph core ["Core Modules"]
+        config["config.py<br/>(Configuration)"]
+        logger["logger.py<br/>(Logging)"]
+        utils["utils.py<br/>(Utilities)"]
+    end
+    
+    %% Data processing
+    subgraph data ["Data Processing"]
+        data_loader["data_loader.py"]
+        data_completer["data_completer.py"]
+        network_expander["network_expander.py"]
+        ieee33_generator["ieee33_generator.py"]
+    end
+    
+    %% Analytics modules
+    subgraph analytics ["Analytics Modules"]
+        phase_id["phase_id/<br/>• baseline.py<br/>• ours.py"]
+        losses["losses/<br/>• baseline.py<br/>• ours.py"]
+        markov["markov/<br/>• data.py<br/>• model.py"]
+        state_est["state_estimation/<br/>• baseline.py<br/>• robust.py"]
+        dispatch["dispatch/<br/>• optimization.py"]
+        impc["impc/<br/>• data.py<br/>• model.py"]
+        time_series["time_series/<br/>(planned)"]
+    end
+    
+    %% Evaluation and visualization
+    subgraph eval ["Evaluation & Visualization"]
+        evaluation["evaluation/<br/>• dispatch_metrics.py"]
+        visualization["visualization/<br/>• dispatch_plots.py"]
+        vis_plots["vis/<br/>• plots.py"]
+    end
+    
+    %% Data directories
+    subgraph data_dirs ["Data Directories"]
+        raw_data["data/raw/<br/>(Excel, CSV)"]
+        processed_data["data/processed/<br/>(Cleaned data)"]
+        external_data["data/external/<br/>(External sources)"]
+    end
+    
+    %% Output directories
+    subgraph outputs ["Output Directories"]
+        experiments["experiments/<br/>(Results)"]
+        reports["reports/figures/<br/>(Charts)"]
+        logs["logs/<br/>(Log files)"]
+        tests["tests/<br/>(Unit tests)"]
+    end
+    
+    %% Connections
+    main --> config
+    main --> logger
+    main --> utils
+    
+    main --> data_loader
+    main --> data_completer
+    main --> network_expander
+    main --> ieee33_generator
+    
+    main --> phase_id
+    main --> losses
+    main --> markov
+    main --> state_est
+    main --> dispatch
+    main --> impc
+    main --> time_series
+    
+    main --> evaluation
+    main --> visualization
+    main --> vis_plots
+    
+    data_loader --> raw_data
+    data_completer --> processed_data
+    network_expander --> external_data
+    
+    phase_id --> experiments
+    losses --> experiments
+    markov --> experiments
+    state_est --> experiments
+    dispatch --> experiments
+    impc --> experiments
+    
+    evaluation --> reports
+    visualization --> reports
+    vis_plots --> reports
+    
+    logger --> logs
+    main --> tests
+    
+    %% Styling
+    classDef mainStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef coreStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef dataStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef analyticsStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef evalStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    classDef dirStyle fill:#e0f2f1,stroke:#00695c,stroke-width:1px
+    
+    class main mainStyle
+    class core coreStyle
+    class data dataStyle
+    class analytics analyticsStyle
+    class eval evalStyle
+    class data_dirs,outputs dirStyle

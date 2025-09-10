@@ -1,0 +1,35 @@
+graph TB
+    %% Title
+    title["LITERATURE REVIEW SUMMARY"]
+    
+    %% Research Areas Table
+    subgraph research_areas ["RESEARCH AREAS"]
+        load_forecasting["LOAD FORECASTING<br/>Key Papers: Box et al. (2015), Lütkepohl (2005)<br/>Main Contributions: ARIMA, VAR models, Statistical approaches<br/>Limitations: Univariate, Linear only"]
+        
+        state_estimation["STATE ESTIMATION<br/>Key Papers: Abur & Exposito (2004), Monticelli (1999)<br/>Main Contributions: WLS, Observability, Pseudo-measurements<br/>Limitations: Sensitive to outliers"]
+        
+        economic_dispatch["ECONOMIC DISPATCH<br/>Key Papers: Wood et al. (2013), Sheble & Fahd (1994)<br/>Main Contributions: Linear programming, Unit commitment, Cost optimization<br/>Limitations: Deterministic, Single objective"]
+        
+        machine_learning["MACHINE LEARNING<br/>Key Papers: Hastie et al. (2009), Tibshirani (1996)<br/>Main Contributions: Regularization, Ensemble methods, Feature selection<br/>Limitations: Interpretability, Data requirements"]
+        
+        smart_grid_analytics["SMART GRID ANALYTICS<br/>Key Papers: Fang et al. (2012), Dobson et al. (2007)<br/>Main Contributions: Framework overview, Complexity analysis<br/>Limitations: Lack of integration, Reproducibility"]
+    end
+    
+    %% Research Gaps
+    subgraph research_gaps ["RESEARCH GAPS"]
+        gap1["• Integration of forecasting and optimization"]
+        gap2["• Multi-modal data fusion and processing"]
+        gap3["• Robust evaluation methodologies"]
+        gap4["• Reproducible research frameworks"]
+        gap5["• Real-time analytics capabilities"]
+        gap6["• Scalable and modular architectures"]
+    end
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef researchStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef gapStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    
+    class title titleStyle
+    class load_forecasting,state_estimation,economic_dispatch,machine_learning,smart_grid_analytics researchStyle
+    class gap1,gap2,gap3,gap4,gap5,gap6 gapStyle

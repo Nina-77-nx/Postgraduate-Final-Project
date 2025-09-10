@@ -1,0 +1,129 @@
+# Smart Grid Data Analytics Project Configuration
+# Centralized configuration for all parameters and paths, avoiding hardcoding
+
+# Project basic configuration
+project:
+  name: "Smart Grid Analytics"
+  version: "1.0.0"
+  random_seed: 42
+  
+# Data path configuration
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  external_data_path: "data/external"
+  
+  # Data file mapping (replacing original hardcoded paths)
+  files:
+    main_data: "DASG_Prob2_new.xlsx"
+    timeseries_data: "IEEE33-TimeSeries.xlsx"
+    consumption_data: "Prob1_Conso_Data.xlsx"
+    
+    # New generated data files
+    ieee33_network: "IEEE33_Network.csv"
+    ieee33_load_normal: "IEEE33_Load_normal.csv"
+    ieee33_load_high: "IEEE33_Load_high_load.csv"
+    ieee33_load_low: "IEEE33_Load_low_load.csv"
+    ieee33_load_renewable: "IEEE33_Load_renewable.csv"
+    ieee33_powerflow: "IEEE33_PowerFlow.csv"
+    ieee33_complete: "IEEE33_Complete.xlsx"
+    
+    expanded_network: "Expanded_Network.csv"
+    expanded_load_train: "Expanded_Load_Train.csv"
+    expanded_load_test: "Expanded_Load_Test.csv"
+    weather_data: "Weather_Data.csv"
+    expanded_complete: "Expanded_Complete.xlsx"
+    
+  # Data sheet name configuration
+  sheets:
+    info: "Info"
+    y_data: "Y_Data"
+    load_train: "Load(t,Bus)"
+    load_test: "Test_Load(t,Bus)"
+
+# Network parameters (extracted from original code)
+network:
+  network_factor: 100          # Y matrix feature adjustment factor
+  cos_phi: 0.95                # Power factor
+  noise_factor: 0.0025         # Noise factor
+  p_test_factor: 3             # Test power adjustment factor
+  
+# Time series analysis parameters
+time_series:
+  training_period: 24          # Training period
+  forecast_period: 12          # Forecast period
+  forecast_horizons: [12, 24]  # Multi-step forecast time windows
+  
+  # Statistical model parameters
+  statistical:
+    arimax_order: [2, 1, 2]    # ARIMAX (p,d,q) parameters
+    var_maxlags: 5             # VAR model maximum lag order
+    
+  # Deep learning model parameters
+  deep_learning:
+    model_type: "LSTM"         # LSTM or Transformer
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.2
+    batch_size: 32
+    epochs: 100
+    learning_rate: 0.001
+    early_stopping_patience: 10
+
+# Markov chain parameters
+markov:
+  time_steps: 48
+  optimization_iterations: 100
+
+# Loss prediction parameters
+losses:
+  prediction_method: "regression"  # Prediction method
+  validation_split: 0.2           # Validation set ratio
+
+# Output configuration
+output:
+  figures_path: "reports/figures"
+  logs_path: "logs"
+  results_path: "experiments/results"
+  
+  # Chart format configuration
+  plot_format: "png"           # png, svg, pdf
+  plot_dpi: 300
+  figure_size: [10, 6]
+  
+  # Logging configuration
+  log_level: "INFO"            # DEBUG, INFO, WARNING, ERROR
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Evaluation metrics configuration
+evaluation:
+  metrics: ["MAE", "MAPE", "RMSE", "R2"]
+  cross_validation_folds: 5
+  test_size: 0.2
+
+# Explainability configuration
+explainability:
+  enable_shap: true
+  feature_importance: true
+  attention_visualization: true  # For deep models
+
+# Multimodal feature configuration
+multimodal:
+  weather_features: ["temperature", "humidity", "wind_speed"]
+  calendar_features: ["hour", "day_of_week", "month", "holiday"]
+  lag_features: [1, 2, 3, 6, 12, 24]  # Lag feature time steps
+
+# Optimization scheduling parameters
+optimization:
+  method: "cvxpy"              # Optimization solver
+  objective: "minimize_losses"  # Optimization objective
+  constraints: ["power_balance", "voltage_limits"]
+
+# Phase identification parameters
+phase_id:
+  noise_sigma_grid: [0.0, 0.1, 0.2, 0.3]
+  missing_rate: 0.0
+  imputer: "iterative"         # iterative or simple
+  models: ["ridge", "lasso", "mtl"]
+  output_dir: "experiments/results/phase_id"
+  figures_dir: "reports/figures/phase_id"

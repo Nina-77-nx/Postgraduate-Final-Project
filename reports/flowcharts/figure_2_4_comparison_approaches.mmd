@@ -1,0 +1,34 @@
+graph TB
+    %% Title
+    title["COMPARISON OF EXISTING APPROACHES"]
+    
+    %% Approach Types
+    subgraph approach_types ["APPROACH TYPES"]
+        traditional["TRADITIONAL STATISTICAL METHODS<br/>Strengths: Interpretable, Fast computation, Well-established, Robust theory<br/>Weaknesses: Limited accuracy, Linear assumptions, No uncertainty, Limited features<br/>Rating: 6/10"]
+        
+        machine_learning["MACHINE LEARNING METHODS<br/>Strengths: High accuracy, Feature learning, Non-linear, Ensemble possible<br/>Weaknesses: Black box, Data hungry, Overfitting risk, Interpretability<br/>Rating: 8/10"]
+        
+        deep_learning["DEEP LEARNING METHODS<br/>Strengths: Highest accuracy, Complex patterns, Multi-modal, End-to-end<br/>Weaknesses: Very data hungry, Computational intensive, Interpretability<br/>Rating: 9/10"]
+        
+        hybrid["HYBRID APPROACHES<br/>Strengths: Best of both, Interpretable, High accuracy, Domain knowledge<br/>Weaknesses: Complex design, Implementation challenges, Maintenance<br/>Rating: 9/10"]
+    end
+    
+    %% Performance Metrics
+    subgraph performance_metrics ["PERFORMANCE METRICS"]
+        accuracy["ACCURACY<br/>Traditional: 60-70%<br/>ML Methods: 80-90%<br/>Deep Learning: 90-95%"]
+        
+        speed["SPEED<br/>Traditional: Fast<br/>ML Methods: Medium<br/>Deep Learning: Slow"]
+        
+        scalability["SCALABILITY<br/>Traditional: Limited<br/>ML Methods: Good<br/>Deep Learning: Excellent"]
+        
+        robustness["ROBUSTNESS<br/>Traditional: Medium<br/>ML Methods: High<br/>Deep Learning: Very High"]
+    end
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef approachStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef metricStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    
+    class title titleStyle
+    class traditional,machine_learning,deep_learning,hybrid approachStyle
+    class accuracy,speed,scalability,robustness metricStyle

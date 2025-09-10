@@ -1,0 +1,63 @@
+graph TB
+    %% Title
+    title["IMPACT ASSESSMENT FRAMEWORK"]
+    
+    %% Technical Impact
+    subgraph technical_impact ["TECHNICAL IMPACT"]
+        engineering_impact["ENGINEERING EXCELLENCE<br/>• Modular framework design<br/>• Reproducible experiments<br/>• Standardized practices<br/>• Open-source implementation"]
+        
+        methodological_impact["METHODOLOGICAL ADVANCES<br/>• MultiTaskLasso for phase ID<br/>• Huber IRLS for state estimation<br/>• Rolling horizon optimization<br/>• SVD+RF for losses prediction"]
+        
+        performance_impact["PERFORMANCE IMPROVEMENTS<br/>• 9.8% cost reduction<br/>• 73% error reduction<br/>• 29% accuracy improvement<br/>• Zero constraint violations"]
+    end
+    
+    %% Economic Impact
+    subgraph economic_impact ["ECONOMIC IMPACT"]
+        cost_reduction["COST REDUCTION<br/>• Economic dispatch optimization<br/>• Reduced operational costs<br/>• Improved efficiency<br/>• Resource optimization"]
+        
+        investment_return["INVESTMENT RETURN<br/>• Faster implementation<br/>• Reduced development time<br/>• Lower maintenance costs<br/>• Scalable solutions"]
+        
+        market_opportunity["MARKET OPPORTUNITIES<br/>• New analytics services<br/>• Consulting opportunities<br/>• Software licensing<br/>• Training programs"]
+    end
+    
+    %% Social Impact
+    subgraph social_impact ["SOCIAL IMPACT"]
+        reliability_improvement["RELIABILITY IMPROVEMENT<br/>• Enhanced grid stability<br/>• Reduced outages<br/>• Better load balancing<br/>• Improved service quality"]
+        
+        environmental_benefits["ENVIRONMENTAL BENEFITS<br/>• Optimized energy use<br/>• Reduced emissions<br/>• Renewable integration<br/>• Sustainable practices"]
+        
+        accessibility["ACCESSIBILITY<br/>• Open-source availability<br/>• Educational resources<br/>• Knowledge sharing<br/>• Community development"]
+    end
+    
+    %% Industry Impact
+    subgraph industry_impact ["INDUSTRY IMPACT"]
+        utility_adoption["UTILITY ADOPTION<br/>• Real-world applications<br/>• Industry validation<br/>• Best practices<br/>• Standard compliance"]
+        
+        vendor_integration["VENDOR INTEGRATION<br/>• SCADA system integration<br/>• EMS vendor collaboration<br/>• API development<br/>• Market expansion"]
+        
+        workforce_development["WORKFORCE DEVELOPMENT<br/>• Skill enhancement<br/>• Training programs<br/>• Career opportunities<br/>• Knowledge transfer"]
+    end
+    
+    %% Research Impact
+    subgraph research_impact ["RESEARCH IMPACT"]
+        academic_contribution["ACADEMIC CONTRIBUTION<br/>• Novel methodologies<br/>• Benchmark datasets<br/>• Evaluation frameworks<br/>• Publication impact"]
+        
+        collaboration_opportunities["COLLABORATION OPPORTUNITIES<br/>• Industry partnerships<br/>• Academic collaboration<br/>• International cooperation<br/>• Interdisciplinary research"]
+        
+        future_directions["FUTURE DIRECTIONS<br/>• Research roadmap<br/>• Technology evolution<br/>• Innovation pathways<br/>• Long-term vision"]
+    end
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef technicalStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef economicStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef socialStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef industryStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    classDef researchStyle fill:#e0f2f1,stroke:#00695c,stroke-width:1px
+    
+    class title titleStyle
+    class engineering_impact,methodological_impact,performance_impact technicalStyle
+    class cost_reduction,investment_return,market_opportunity economicStyle
+    class reliability_improvement,environmental_benefits,accessibility socialStyle
+    class utility_adoption,vendor_integration,workforce_development industryStyle
+    class academic_contribution,collaboration_opportunities,future_directions researchStyle

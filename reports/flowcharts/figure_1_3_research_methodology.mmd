@@ -1,0 +1,50 @@
+graph TB
+    %% Title
+    title["RESEARCH METHODOLOGY"]
+    
+    %% Problem Identification
+    problem_identification["PROBLEM IDENTIFICATION<br/>• Smart grid analytics challenges<br/>• Multi-modal data fusion<br/>• Integration gaps"]
+    
+    %% Literature Review
+    literature_review["LITERATURE REVIEW<br/>• Power system fundamentals<br/>• Smart grid analytics<br/>• Machine learning<br/>• Related work"]
+    
+    %% Framework Design
+    framework_design["FRAMEWORK DESIGN<br/>• System architecture<br/>• Data management<br/>• Methodological framework<br/>• Implementation strategy"]
+    
+    %% Module Development
+    module_development["MODULE DEVELOPMENT<br/>• Phase ID<br/>• Losses Prediction<br/>• Markov Chain<br/>• State Estimation<br/>• Economic Dispatch<br/>• Impedance Classification"]
+    
+    %% Evaluation & Testing
+    evaluation_testing["EVALUATION & TESTING<br/>• Performance metrics<br/>• Robustness analysis<br/>• Statistical significance<br/>• Ablation studies"]
+    
+    %% Integration & Optimization
+    integration_optimization["INTEGRATION & OPTIMIZATION<br/>• Closed-loop system<br/>• Multi-modal integration<br/>• Performance optimization<br/>• Cost reduction"]
+    
+    %% Validation & Deployment
+    validation_deployment["VALIDATION & DEPLOYMENT<br/>• Real-world testing<br/>• Industry validation<br/>• Documentation<br/>• Open-source release"]
+    
+    %% Flow connections
+    problem_identification --> literature_review
+    literature_review --> framework_design
+    framework_design --> module_development
+    module_development --> evaluation_testing
+    evaluation_testing --> integration_optimization
+    integration_optimization --> validation_deployment
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef processStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef researchStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    classDef developmentStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef evaluationStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef integrationStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    classDef validationStyle fill:#e0f2f1,stroke:#00695c,stroke-width:1px
+    
+    class title titleStyle
+    class problem_identification researchStyle
+    class literature_review researchStyle
+    class framework_design processStyle
+    class module_development developmentStyle
+    class evaluation_testing evaluationStyle
+    class integration_optimization integrationStyle
+    class validation_deployment validationStyle

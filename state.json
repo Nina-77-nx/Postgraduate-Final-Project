@@ -1,0 +1,89 @@
+{
+  "project_version": "1.0.0",
+  "last_updated": "2025-08-21T00:00:00Z",
+  "tasks": {
+    "T0": {
+      "title": "Project scaffold",
+      "status": "done",
+      "artifacts": ["src/core/*", "configs/config.yaml", "requirements.txt", "main.py", "tests/test_smoke.py"],
+      "notes": "Standardized structure, config, logging, CLI"
+    },
+    "T1": {
+      "title": "Compliance & citation",
+      "status": "done",
+      "artifacts": ["LICENSE", "CITATION.cff", "REFERENCES.md", "README (repro stmt)"],
+      "notes": "Added attribution and reproducibility statement"
+    },
+    "T2": {
+      "title": "Engineering skeleton & config",
+      "status": "done",
+      "artifacts": ["configs/config.yaml", "src/core/config.py", "src/core/logger.py"],
+      "notes": "Paths centralized; removed hard-coded paths"
+    },
+    "T3": {
+      "title": "Phase identification",
+      "status": "done",
+      "artifacts": ["src/phase_id/*", "tests/test_phase_id.py"],
+      "notes": "Baseline OLS and ours (ridge/lasso/MTL) with imputation"
+    },
+    "T4": {
+      "title": "Losses prediction",
+      "status": "done",
+      "artifacts": ["src/losses/*", "tests/test_losses.py"],
+      "notes": "OLS + heteroskedasticity tests (White/GQ), WLS fallback; PCA/RF"
+    },
+    "T5": {
+      "title": "Markov chain",
+      "status": "done",
+      "artifacts": ["src/markov/*", "tests/test_markov.py"],
+      "notes": "KMeans/bin states, transition, steady-state, heatmap"
+    },
+    "T6": {
+      "title": "State estimation",
+      "status": "done",
+      "artifacts": ["src/state_estimation/*", "tests/test_state_est.py"],
+      "notes": "DC WLS with pseudo measurements; robust Huber"
+    },
+    "T7": {
+      "title": "Impedance classification",
+      "status": "done",
+      "artifacts": ["src/impc/*", "tests/test_impc.py"],
+      "notes": "Synthetic feeder features; LR/GBDT/SVM + ROC/PR"
+    },
+    "T8": {
+      "title": "Time series (baseline+DL hooks)",
+      "status": "partial",
+      "artifacts": ["CLI ts-baseline/ts-dl hooks"],
+      "notes": "Statistical hooks present; DL scaffold to extend"
+    },
+    "T9": {
+      "title": "Visualization & registry",
+      "status": "done",
+      "artifacts": ["src/vis/plots.py", "reports/report_assets.json"],
+      "notes": "Unified save API and manifest"
+    },
+    "T10": {
+      "title": "Economic dispatch",
+      "status": "done",
+      "artifacts": ["src/models/optimization.py", "src/data/dispatch_loader.py", "tests/test_dispatch.py"],
+      "notes": "CVXPY model, results CSVs and figures"
+    },
+    "T11": {
+      "title": "Docs skeleton",
+      "status": "done",
+      "artifacts": ["docs/final_report_outline.md", "docs/modules/*/README.md"],
+      "notes": "Chapters 1–11 outline and module docs"
+    },
+    "T12": {
+      "title": "Finalization",
+      "status": "done",
+      "artifacts": ["CHANGELOG.md", "docs/repro_recipes.md", "reports/repro_recipes.json"],
+      "notes": "State, changelog, and reproducibility recipes"
+    }
+  },
+  "blockers": [],
+  "next_actions": [
+    "Extend ts-dl with concrete LSTM/Transformer training",
+    "Add vis-index CLI to rebuild report_assets.json if needed"
+  ]
+}

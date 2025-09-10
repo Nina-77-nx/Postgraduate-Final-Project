@@ -1,0 +1,46 @@
+# Intelligent Grid Data Analysis Project depends on
+# Core Data Processing Library
+numpy>=1.21.0
+pandas>=1.3.0
+scipy>=1.7.0
+
+# Machine learning and statistical libraries
+scikit-learn>=1.0.0
+statsmodels>=0.13.0
+
+# Deep Learning Library
+
+torch>=1.9.0
+torchvision>=0.10.0
+
+# Optimize library
+cvxpy>=1.2.0
+
+# Visualization Library
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Configuration and tool libraries
+pyyaml>=6.0
+tqdm>=4.62.0
+
+# Explainability Library
+shap>=0.41.0
+
+# Test Library
+pytest>=6.2.0
+pytest-cov>=3.0.0
+
+# Code quality tools
+black>=22.0.0
+isort>=5.10.0
+flake8>=4.0.0
+mypy>=0.910
+
+# Jupyter support (optional)
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Time series related
+prophet>=1.1.0

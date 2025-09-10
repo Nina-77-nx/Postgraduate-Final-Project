@@ -1,0 +1,106 @@
+graph TB
+    %% Title
+    title["SMART GRID ANALYTICS FRAMEWORK"]
+    
+    %% Data Sources
+    subgraph data_sources ["DATA SOURCES"]
+        load_data["Load Data"]
+        weather_data["Weather Data"]
+        network_data["Network Data"]
+        measurements["Measurements"]
+    end
+    
+    %% Preprocessing
+    subgraph preprocessing ["PREPROCESSING"]
+        validation["Validation"]
+        cleaning["Cleaning"]
+        imputation["Imputation"]
+        normalization["Normalization"]
+    end
+    
+    %% Feature Engineering
+    subgraph features ["FEATURE ENGINEERING"]
+        temporal["Temporal Features"]
+        network_features["Network Features"]
+        statistical["Statistical Features"]
+        domain["Domain-Specific"]
+    end
+    
+    %% Analytics Modules
+    subgraph analytics ["ANALYTICS MODULES"]
+        phase_id["Phase Identification<br/>• OLS • Ridge • Lasso • MTL"]
+        losses["Losses Prediction<br/>• OLS+Tests • PCA+RF • SVD+ML"]
+        markov["Markov Chain<br/>• K-means • Binning • Transitions"]
+        state_est["State Estimation<br/>• WLS • Huber • IRLS"]
+        dispatch["Economic Dispatch<br/>• CVXPY • Rolling • Horizon"]
+        impedance["Impedance Classification<br/>• LR • GBDT • SVM • ROC/PR"]
+        time_series["Time Series Forecasting<br/>• ARIMAX • VAR • LSTM • Transformer"]
+    end
+    
+    %% Closed-loop Integration
+    subgraph integration ["CLOSED-LOOP INTEGRATION"]
+        forecasting["Forecasting<br/>• Multi-modal • Time Series<br/>• Uncertainty • Integration"]
+        optimization["Optimization<br/>• Economic • Dispatch<br/>• Constraints • Rolling Horizon"]
+        evaluation["Evaluation<br/>• Performance • Metrics<br/>• Robustness • Validation"]
+    end
+    
+    %% Outputs
+    subgraph outputs ["OUTPUTS & APPLICATIONS"]
+        metrics["Performance Metrics<br/>(MAE, MAPE, RMSE, R², AUC)"]
+        cost_opt["Cost Optimization<br/>(9.8% reduction achieved)"]
+        robustness["Robustness Analysis<br/>(noise, outliers, missing data)"]
+        production["Production-ready<br/>Implementations"]
+        docs["Documentation<br/>and Tutorials"]
+    end
+    
+    %% Connections
+    load_data --> validation
+    weather_data --> validation
+    network_data --> validation
+    measurements --> validation
+    
+    validation --> cleaning --> imputation --> normalization
+    normalization --> temporal
+    normalization --> network_features
+    normalization --> statistical
+    normalization --> domain
+    
+    temporal --> phase_id
+    network_features --> losses
+    statistical --> markov
+    domain --> state_est
+    temporal --> dispatch
+    network_features --> impedance
+    statistical --> time_series
+    
+    phase_id --> forecasting
+    losses --> forecasting
+    markov --> forecasting
+    state_est --> forecasting
+    dispatch --> optimization
+    impedance --> optimization
+    time_series --> forecasting
+    
+    forecasting --> optimization --> evaluation
+    evaluation --> metrics
+    evaluation --> cost_opt
+    evaluation --> robustness
+    evaluation --> production
+    evaluation --> docs
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef dataStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    classDef processStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef featureStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef analyticsStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    classDef integrationStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    classDef outputStyle fill:#e0f2f1,stroke:#00695c,stroke-width:1px
+    
+    class title titleStyle
+    class data_sources dataStyle
+    class preprocessing processStyle
+    class features featureStyle
+    class analytics analyticsStyle
+    class integration integrationStyle
+    class outputs outputStyle

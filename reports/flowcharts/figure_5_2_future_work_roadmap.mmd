@@ -1,0 +1,55 @@
+graph TB
+    %% Title
+    title["FUTURE WORK ROADMAP"]
+    
+    %% Immediate Future Work
+    subgraph immediate_future ["IMMEDIATE FUTURE WORK (0-2 years)"]
+        time_series["TIME SERIES FORECASTING<br/>• ARIMAX/VAR implementation<br/>• LSTM/Transformer models<br/>• Multi-modal integration<br/>• Uncertainty quantification"]
+        
+        deep_learning["DEEP LEARNING INTEGRATION<br/>• Neural networks across modules<br/>• Autoencoder for feature learning<br/>• Attention mechanisms<br/>• Transfer learning"]
+        
+        real_time["REAL-TIME ADAPTATION<br/>• SCADA system integration<br/>• Streaming data processing<br/>• Online learning algorithms<br/>• Real-time optimization"]
+        
+        uncertainty["UNCERTAINTY QUANTIFICATION<br/>• Probabilistic forecasting<br/>• Confidence intervals<br/>• Risk assessment<br/>• Monte Carlo methods"]
+        
+        multi_objective["MULTI-OBJECTIVE OPTIMIZATION<br/>• Emissions reduction<br/>• Reliability objectives<br/>• Cost-benefit analysis<br/>• Pareto optimization"]
+    end
+    
+    %% Long-term Research
+    subgraph long_term ["LONG-TERM RESEARCH (2-5 years)"]
+        large_scale["LARGE-SCALE SYSTEMS<br/>• Transmission networks<br/>• Thousands of buses<br/>• Distributed computing<br/>• Cloud deployment"]
+        
+        cyber_security["CYBER-PHYSICAL SECURITY<br/>• Cybersecurity integration<br/>• Attack detection<br/>• Resilient algorithms<br/>• Privacy preservation"]
+        
+        distributed["DISTRIBUTED COMPUTING<br/>• Cloud-based deployment<br/>• Edge computing<br/>• Federated learning<br/>• Blockchain integration"]
+        
+        edge_computing["EDGE COMPUTING<br/>• Distributed energy resources<br/>• Local processing<br/>• Reduced latency<br/>• Offline capabilities"]
+        
+        ai_integration["ARTIFICIAL INTELLIGENCE<br/>• Reinforcement learning<br/>• Federated learning<br/>• Explainable AI<br/>• Autonomous systems"]
+    end
+    
+    %% Industry Collaboration
+    subgraph industry_collab ["INDUSTRY COLLABORATION"]
+        utility_partnerships["UTILITY PARTNERSHIPS<br/>• Real-world validation<br/>• Field testing<br/>• Performance evaluation<br/>• Feedback integration"]
+        
+        vendor_integration["VENDOR INTEGRATION<br/>• SCADA system integration<br/>• EMS vendor collaboration<br/>• API development<br/>• Standard compliance"]
+        
+        standardization["STANDARDIZATION<br/>• Industry standards<br/>• Best practices<br/>• Open protocols<br/>• Interoperability"]
+        
+        training_programs["TRAINING PROGRAMS<br/>• Utility engineer training<br/>• Operator education<br/>• Certification programs<br/>• Knowledge transfer"]
+    end
+    
+    %% Flow connections
+    immediate_future --> long_term
+    long_term --> industry_collab
+    
+    %% Styling
+    classDef titleStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef immediateStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+    classDef longtermStyle fill:#fff3e0,stroke:#f57c00,stroke-width:1px
+    classDef industryStyle fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    
+    class title titleStyle
+    class time_series,deep_learning,real_time,uncertainty,multi_objective immediateStyle
+    class large_scale,cyber_security,distributed,edge_computing,ai_integration longtermStyle
+    class utility_partnerships,vendor_integration,standardization,training_programs industryStyle
